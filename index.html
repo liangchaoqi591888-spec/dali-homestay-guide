@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大理古城3人民宿推荐 · 苍山洱海住宿指南</title>
+<style>
+  :root {
+    --bg: #f9f7f4;
+    --card: #ffffff;
+    --text: #2c2c2c;
+    --text-secondary: #6b6b6b;
+    --text-muted: #999;
+    --accent: #2d7d6f;
+    --accent-light: #e8f4f1;
+    --gold: #d4a853;
+    --tag-bg: #f0ebe0;
+    --tag-text: #8b7355;
+    --border: #e8e3d8;
+    --shadow: 0 2px 16px rgba(0,0,0,0.06);
+    --shadow-hover: 0 4px 24px rgba(0,0,0,0.10);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Header ===== */
+  .hero {
+    background: linear-gradient(160deg, #1a3c34 0%, #2d7d6f 40%, #3a9d8f 70%, #4db6a0 100%);
+    color: #fff;
+    padding: 64px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 60%),
+                radial-gradient(circle at 70% 30%, rgba(255,255,255,0.04) 0%, transparent 50%);
+    animation: heroShimmer 12s ease-in-out infinite;
+  }
+  @keyframes heroShimmer {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(20px, -10px); }
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+  .hero h1 { font-size: 2.6rem; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 12px; }
+  .hero .subtitle { font-size: 1.1rem; opacity: 0.85; margin-bottom: 24px; }
+  .hero-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .hero-tag {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* ===== Container ===== */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== Section ===== */
+  .section { margin: 48px 0; }
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    padding-left: 14px;
+    border-left: 4px solid var(--accent);
+  }
+  .section-desc { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 24px; padding-left: 18px; }
+
+  /* ===== Area Comparison Cards ===== */
+  .area-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 768px) { .area-grid { grid-template-columns: 1fr; } }
+
+  .area-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: box-shadow 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .area-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .area-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+  }
+  .area-card.card-ancient::after { background: linear-gradient(90deg, #c9a96e, #d4b87a); }
+  .area-card.card-erhai::after { background: linear-gradient(90deg, #4a90d9, #6db3f2); }
+  .area-card.card-shuanglang::after { background: linear-gradient(90deg, #e07b5a, #f0967a); }
+
+  .area-icon { font-size: 2.2rem; margin-bottom: 12px; }
+  .area-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+  .area-en { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .area-metrics { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .metric-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.88rem; }
+  .metric-label { color: var(--text-secondary); }
+  .metric-stars { color: var(--gold); letter-spacing: 2px; font-size: 0.82rem; white-space: nowrap; }
+
+  .area-pros-cons { font-size: 0.88rem; }
+  .area-pros, .area-cons { margin-bottom: 8px; }
+  .area-pros strong { color: var(--accent); }
+  .area-cons strong { color: #c0392b; }
+  .area-pros ul, .area-cons ul { list-style: none; padding-left: 0; margin-top: 4px; }
+  .area-pros li::before { content: '✓ '; color: var(--accent); font-weight: 700; }
+  .area-cons li::before { content: '✗ '; color: #c0392b; font-weight: 700; }
+
+  .area-best { margin-top: 14px; padding: 10px 14px; background: var(--accent-light); border-radius: var(--radius-sm); font-size: 0.85rem; }
+  .area-best strong { color: var(--accent); }
+
+  /* ===== Homestay Table ===== */
+  .table-wrapper {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .table-toolbar {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .table-toolbar .label { font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; }
+  .filter-btn {
+    padding: 6px 16px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    font-family: var(--font);
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  thead { background: #f5f2ec; }
+  thead th {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  tbody td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tbody tr { transition: background 0.2s; }
+  tbody tr:hover { background: #fdfbf7; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .hs-name { font-weight: 700; color: var(--text); font-size: 0.95rem; }
+  .hs-zone {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .zone-ancient { background: #fef6e8; color: #b8860b; }
+  .zone-erhai { background: #e8f0fe; color: #2563eb; }
+  .zone-shuanglang { background: #fde8e4; color: #c0392b; }
+
+  .hs-price { font-weight: 700; color: var(--accent); white-space: nowrap; font-size: 0.95rem; }
+  .hs-price-total { font-size: 0.78rem; color: var(--text-muted); }
+
+  .hs-rating { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .hs-rating .score { font-weight: 700; font-size: 1.05rem; color: var(--gold); }
+  .hs-rating .stars { color: var(--gold); font-size: 0.78rem; letter-spacing: 1px; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .badge-yard { background: #e8f5e9; color: #2e7d32; }
+  .badge-view { background: #e3f2fd; color: #1565c0; }
+  .badge-family { background: #fff3e0; color: #e65100; }
+  .badge-hot { background: #fce4ec; color: #c62828; }
+
+  .hs-features { display: flex; flex-wrap: wrap; gap: 4px; max-width: 240px; }
+
+  /* ===== Summary Cards ===== */
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
+  @media (max-width: 768px) { .summary-grid { grid-template-columns: 1fr; } }
+  .summary-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .summary-card .num { font-size: 2.2rem; font-weight: 800; color: var(--accent); }
+  .summary-card .label { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; }
+
+  /* ===== Tips ===== */
+  .tips-box {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+  }
+  .tips-box h3 { font-size: 1.05rem; margin-bottom: 12px; color: var(--text); }
+  .tips-box ul { padding-left: 18px; font-size: 0.9rem; color: var(--text-secondary); }
+  .tips-box li { margin-bottom: 6px; }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center;
+    padding: 32px 20px 40px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  /* ===== Responsive Table ===== */
+  @media (max-width: 900px) {
+    .table-wrapper { overflow-x: auto; }
+    table { min-width: 780px; }
+    .hero h1 { font-size: 1.8rem; }
+    .hero { padding: 40px 16px 36px; }
+    .hero-tag { font-size: 0.78rem; padding: 4px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>🏔️ 大理古城 · 3人民宿精选</h1>
+    <p class="subtitle">苍山为屏，洱海为镜 — 评分4.5+优质房源，按价格智能排序</p>
+    <div class="hero-tags">
+      <span class="hero-tag">👥 3人入住</span>
+      <span class="hero-tag">⭐ 评分 ≥ 4.5</span>
+      <span class="hero-tag">🏡 优先庭院 &amp; 苍山景观</span>
+      <span class="hero-tag">💰 价格从低到高</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+<!-- ====== 区域对比 ====== -->
+<section class="section">
+  <h2 class="section-title">三大住宿区域全方位对比</h2>
+  <p class="section-desc">古城烟火气 vs 洱海静谧感 vs 双廊文艺风 — 选对区域，旅途成功一半</p>
+
+  <div class="area-grid">
+
+    <!-- 大理古城 -->
+    <div class="area-card card-ancient">
+      <div class="area-icon">🏘️</div>
+      <div class="area-name">大理古城</div>
+      <div class="area-en">Ancient Town</div>
+      <div class="area-metrics">
+        <div class="metric-row"><span class="metric-label">交通便利</span><span class="metric-stars">★★★★★</span></div>
+        <div class="metric-row"><span class="metric-label">自然景观</span><span class="metric-stars">★★☆☆☆</span></div>
+        <div class="metric-row"><span class="metric-label">安静程度</span><span class="metric-stars">★★☆☆☆</span></div>
+        <div class="metric-row"><span class="metric-label">性价比</span><span class="metric-stars">★★★★☆</span></div>
+        <div class="metric-row"><span class="metric-label">商业配套</span><span class="metric-stars">★★★★★</span></div>
+        <div class="metric-row"><span class="metric-label">文化氛围</span><span class="metric-stars">★★★★★</span></div>
+      </div>
+      <div class="area-pros-cons">
+        <div class="area-pros"><strong>✅ 优势</strong><ul><li>生活配套成熟，下楼即小吃咖啡</li><li>公交直达苍山洱海高铁站</li><li>沉浸式古城慢生活体验</li><li>白族庭院民宿选择丰富</li></ul></div>
+        <div class="area-cons"><strong>❌ 不足</strong><ul><li>石板路拖行李不便</li><li>核心区夜生活噪音较大</li><li>无海景视野</li></ul></div>
+      </div>
+      <div class="area-best"><strong>🎯 最适人群：</strong>无车党、文化探索者、喜欢逛吃和庭院生活的旅人</div>
+    </div>
+
+    <!-- 洱海边 -->
+    <div class="area-card card-erhai">
+      <div class="area-icon">🌊</div>
+      <div class="area-name">洱海边（海西）</div>
+      <div class="area-en">Erhai West Shore</div>
+      <div class="area-metrics">
+        <div class="metric-row"><span class="metric-label">交通便利</span><span class="metric-stars">★★★☆☆</span></div>
+        <div class="metric-row"><span class="metric-label">自然景观</span><span class="metric-stars">★★★★★</span></div>
+        <div class="metric-row"><span class="metric-label">安静程度</span><span class="metric-stars">★★★★☆</span></div>
+        <div class="metric-row"><span class="metric-label">性价比</span><span class="metric-stars">★★★★☆</span></div>
+        <div class="metric-row"><span class="metric-label">商业配套</span><span class="metric-stars">★★★☆☆</span></div>
+        <div class="metric-row"><span class="metric-label">骑行体验</span><span class="metric-stars">★★★★★</span></div>
+      </div>
+      <div class="area-pros-cons">
+        <div class="area-pros"><strong>✅ 优势</strong><ul><li>直面苍山洱海绝美全景</li><li>才村/龙龛离古城近，兼顾便利</li><li>生态廊道骑行绝佳</li><li>安静避世，日出观赏圣地</li></ul></div>
+        <div class="area-cons"><strong>❌ 不足</strong><ul><li>部分区域海景被树木遮挡</li><li>东岸配套少，需自驾</li><li>需仔细辨别"一线海景"vs"侧海景"</li></ul></div>
+      </div>
+      <div class="area-best"><strong>🎯 最适人群：</strong>海景控、骑行爱好者、短途兼顾古城与自然的旅客</div>
+    </div>
+
+    <!-- 双廊 -->
+    <div class="area-card card-shuanglang">
+      <div class="area-icon">🏖️</div>
+      <div class="area-name">双廊古镇</div>
+      <div class="area-en">Shuanglang</div>
+      <div class="area-metrics">
+        <div class="metric-row"><span class="metric-label">交通便利</span><span class="metric-stars">★★☆☆☆</span></div>
+        <div class="metric-row"><span class="metric-label">自然景观</span><span class="metric-stars">★★★★☆</span></div>
+        <div class="metric-row"><span class="metric-label">安静程度</span><span class="metric-stars">★★★☆☆</span></div>
+        <div class="metric-row"><span class="metric-label">性价比</span><span class="metric-stars">★★★☆☆</span></div>
+        <div class="metric-row"><span class="metric-label">商业配套</span><span class="metric-stars">★★★☆☆</span></div>
+        <div class="metric-row"><span class="metric-label">艺术氛围</span><span class="metric-stars">★★★★★</span></div>
+      </div>
+      <div class="area-pros-cons">
+        <div class="area-pros"><strong>✅ 优势</strong><ul><li>背山面海，苍洱全景震撼</li><li>文艺气息浓厚，网红打卡地</li><li>高端设计民宿云集</li><li>可观苍山雪峰 + 洱海日落</li></ul></div>
+        <div class="area-cons"><strong>❌ 不足</strong><ul><li>旺季人多拥堵，停车困难</li><li>热门路段性价比低</li><li>距古城/高铁站较远</li></ul></div>
+      </div>
+      <div class="area-best"><strong>🎯 最适人群：</strong>摄影爱好者、追求设计美学的品质旅客、自驾家庭</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====== 民宿推荐表 ====== -->
+<section class="section">
+  <h2 class="section-title">🏡 精选民宿 · 按价格排序</h2>
+  <p class="section-desc">以下12家民宿均支持3人入住，评分 ≥ 4.5（或住客口碑优秀），优先展示带庭院和苍山景观的房源</p>
+
+  <div class="table-wrapper">
+    <div class="table-toolbar">
+      <span class="label">筛选区域：</span>
+      <button class="filter-btn active" onclick="filterZone('all', this)">全部</button>
+      <button class="filter-btn" onclick="filterZone('古城', this)">🏘️ 大理古城</button>
+      <button class="filter-btn" onclick="filterZone('洱海边', this)">🌊 洱海边</button>
+      <button class="filter-btn" onclick="filterZone('双廊', this)">🏖️ 双廊</button>
+      <span class="label" style="margin-left:auto;">📌 含 🏡 标志 = 带院子/庭院</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>排名</th>
+          <th>民宿名称</th>
+          <th>区域</th>
+          <th>人均/晚</th>
+          <th>3人总价/晚</th>
+          <th>评分</th>
+          <th>亮点标签</th>
+          <th>核心特色</th>
+        </tr>
+      </thead>
+      <tbody id="homestay-table">
+        <tr data-zone="洱海边">
+          <td>1</td>
+          <td class="hs-name">🏡 微澜·villa花园海景民宿</td>
+          <td><span class="hs-zone zone-erhai">才村·洱海西</span></td>
+          <td class="hs-price">¥180</td>
+          <td class="hs-price-total">≈ ¥540</td>
+          <td><div class="hs-rating"><span class="score">4.5</span><span class="stars">★★★★★</span></div></td>
+          <td><div class="hs-features"><span class="badge badge-yard">庭院花园</span><span class="badge badge-view">苍山洱海</span></div></td>
+          <td>ins简约风，全屋落地窗，楼顶观景台直面苍山洱海，庭院鲜花绿植</td>
+        </tr>
+        <tr data-zone="古城">
+          <td>2</td>
+          <td class="hs-name">🏡 云间小筑民宿</td>
+          <td><span class="hs-zone zone-ancient">古城·三塔脚</span></td>
+          <td class="hs-price">¥180</td>
+          <td class="hs-price-total">≈ ¥540</td>
+          <td><div class="hs-rating"><span class="score">4.5</span><span class="stars">★★★★★</span></div></td>
+          <td><div class="hs-features"><span class="badge badge-yard">庭院花园</span><span class="badge badge-view">苍山景观</span></div></td>
+          <td>崇圣寺三塔脚下，花园庭院，苍山之麓洱海之滨，田野之中依山傍水</td>
+        </tr>
+        <tr data-zone="古城">
+          <td>3</td>
+          <td class="hs-name">🏡 清澜小院民宿（古城店）</td>
+          <td><span class="hs-zone zone-ancient">古城·南门</span></td>
+          <td class="hs-price">¥200</td>
+          <td class="hs-price-total">≈ ¥600</td>
+          <td><div class="hs-rating"><span class="score">4.5</span><span class="stars">★★★★★</span></div></td>
+          <td><div class="hs-features"><span class="badge badge-yard">庭院花园</span><span class="badge badge-family">宠物友好</span></div></td>
+          <td>浮云目断苍山外，落月魂消洱海边，花园庭院、酒吧、猫猫友好</td>
+        </tr>
+        <tr data-zone="古城">
+          <td>4</td>
+          <td class="hs-name">🏡 驷芳舘庭院民宿</td>
+          <td><span class="hs-zone zone-ancient">古城·洱海门</span></td>
+          <td class="hs-price">¥200</td>
+          <td class="hs-price-total">≈ ¥600</td>
+          <td><div class="hs-rating"><span class="score">4.6</span><span class="stars">★★★★★</span></div></td>
+          <td><div class="hs-features"><span class="badge badge-yard">独栋庭院</span><span class="badge badge-family">家庭房</span><span class="badge badge-view">苍山洱海</span></div></td>
+          <td>古城内唯一带独立阳台+独立花园别墅，前观洱海后赏苍山，精品家庭房</td>
+        </tr>
+        <tr data-zone="洱海边">
+          <td>5</td>
+          <td class="hs-name">沧海往事海景客栈</td>
+          <td><span class="hs-zone zone-erhai">洱海沿岸</span></td>
+          <td class="hs-price">¥200+</td>
+          <td class="hs-price-total">≈ ¥600-900</td>
+          <td><div class="hs-rating"><span class="score">4.4</span><span class="stars">★★★★☆</span></div></td>
+          <td><div class="hs-features"><span class="badge badge-hot">超高性价比</span></div></td>
+          <td>亲民海景客栈，自带餐馆，下楼可喂海鸥，性价比之王</td>
+        </tr>
+        <tr data-zone="古城">
+          <td>6</td>
+          <td class="hs-name">🏡 设计师庭院花园度假民宿</td>
+          <td><span class="hs-zone zone-ancient">古城内</span></td>
+          <td class="hs-price">¥220</td>
+          <td class="hs-price-total">≈ ¥660</td>
+          <td><div class="hs-rating"><span class="score">4.5</span><span class="stars">★★★★★</span></div></td>
+          <td><div class="hs-features"><span class="badge badge-yard">设计师庭院</span><span class="badge badge-view">苍山景观</span></div></td>
+          <td>设施4.5 环境4.7 服务4.5，躺着可看苍山，全棉床品，猫猫亲人</td>
+        </tr>
+        <tr data-zone="古城">
+          <td>7</td>
+          <td class="hs-name">🏡 云兮·里Villa苍山院落民宿</td>
+          <td><span class="hs-zone zone-ancient">古城·西门</span></td>
+          <td class="hs-price">¥250</td>
+          <td class="hs-price-total">≈ ¥750</td>
+          <td><div class="hs-rating"><span class="score">4.6</span><span class="stars">★★★★★</span></div></td>
+          <td><div class="hs-features"><span class="badge badge-yard">苍山院落</span><span class="badge badge-view">苍山景观</span></div></td>
+          <td>对面即三月街，步行到古城，苍山院落别墅，可携宠物，影音房</td>
+        </tr>
+        <tr data-zone="洱海边">
+          <td>8</td>
+          <td class="hs-name">🏡 七沐夕海景花园客栈</td>
+          <td><span class="hs-zone zone-erhai">磻溪村·S弯</span></td>
+          <td class="hs-price">¥260</td>
+          <td class="hs-price-total">≈ ¥780</td>
+          <td><div class="hs-rating"><span class="score">4.6</span><span class="stars">★★★★★</span></div></td>
+          <td><div class="hs-features"><span class="badge badge-yard">花园庭院</span><span class="badge badge-view">洱海景观</span></div></td>
+          <td>网红S弯附近，原木风装修，私人露台房型，免费骑行单车，下午茶</td>
+        </tr>
+        <tr data-zone="双廊">
+          <td>9</td>
+          <td class="hs-name">大理阿凯缇娅</td>
+          <td><span class="hs-zone zone-shuanglang">双廊北</span></td>
+          <td class="hs-price">¥367</td>
+          <td class="hs-price-total">≈ ¥1,100</td>
+          <td><div class="hs-rating"><span class="score">4.5</span><span class="stars">★★★★★</span></div></td>
+          <td><div class="hs-features"><span class="badge badge-view">一线海景</span></div></td>
+          <td>游客稀少区域，近距离接触洱海，与海鸥共进早餐，极简建筑风格</td>
+        </tr>
+        <tr data-zone="洱海边">
+          <td>10</td>
+          <td class="hs-name">唯旅·安途villa海景民宿</td>
+          <td><span class="hs-zone zone-erhai">龙龛码头</span></td>
+          <td class="hs-price">¥380</td>
+          <td class="hs-price-total">≈ ¥1,140</td>
+          <td><div class="hs-rating"><span class="score">4.7</span><span class="stars">★★★★★</span></div></td>
+          <td><div class="hs-features"><span class="badge badge-view">日出绝景</span></div></td>
+          <td>白色极简临水建筑，无遮挡全景海景，顶楼日出观景台，乳胶床垫轻奢</td>
+        </tr>
+        <tr data-zone="双廊">
+          <td>11</td>
+          <td class="hs-name">🏡 双廊驿旅阳光海景民宿</td>
+          <td><span class="hs-zone zone-shuanglang">双廊古镇</span></td>
+          <td class="hs-price">¥520</td>
+          <td class="hs-price-total">≈ ¥1,560</td>
+          <td><div class="hs-rating"><span class="score">4.6</span><span class="stars">★★★★★</span></div></td>
+          <td><div class="hs-features"><span class="badge badge-yard">花园庭院</span><span class="badge badge-family">家庭房</span><span class="badge badge-view">山海全景</span></div></td>
+          <td>山海双重景观，亲子家庭房+观景套房，网红悬空泳池，白族特色美食</td>
+        </tr>
+        <tr data-zone="双廊">
+          <td>12</td>
+          <td class="hs-name">大理明月松间洱海</td>
+          <td><span class="hs-zone zone-shuanglang">双廊古镇</span></td>
+          <td class="hs-price">¥967</td>
+          <td class="hs-price-total">≈ ¥2,900</td>
+          <td><div class="hs-rating"><span class="score">4.8</span><span class="stars">★★★★★</span></div></td>
+          <td><div class="hs-features"><span class="badge badge-view">一线海景</span></div></td>
+          <td>双廊古镇旁高端之选，临海露台，一线海景，日出日落观赏绝佳</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ====== 统计概览 ====== -->
+<section class="section">
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="num">12</div>
+      <div class="label">精选3人可住民宿</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">🏡 × 8</div>
+      <div class="label">带院子的民宿</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">¥180-967</div>
+      <div class="label">人均价格区间/晚</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 预订小贴士 ====== -->
+<section class="section">
+  <div class="tips-box">
+    <h3>💡 大理民宿预订避坑指南</h3>
+    <ul>
+      <li><strong>旺季务必提前预订：</strong>5-10月及节假日房源紧张，建议提前7-15天锁定，价格可能上浮30-50%</li>
+      <li><strong>海景房擦亮眼睛：</strong>下单前向房东索要实拍视频，确认是"一线海景"而非有树木/墙体遮挡的"侧海景"</li>
+      <li><strong>古城住宿选位置：</strong>避开酒吧街核心区（夜间噪音），优先选择西门/南门附近，安静且出行方便</li>
+      <li><strong>3人入住要确认：</strong>部分民宿默认双人入住，预订时务必确认是否有家庭房/加床服务及额外费用</li>
+      <li><strong>带院子优先看实地：</strong>庭院民宿注意朝向，朝苍山一侧的院子下午有阴凉，冬季可能偏冷</li>
+      <li><strong>平台选择：</strong>携程/途家/小猪民宿房源最全，Booking适合国际游客，花筑旅行主打精品民宿</li>
+      <li><strong>自驾注意：</strong>古城内禁行机动车，需提前确认民宿是否有停车位；双廊旺季停车极为困难</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====== 推荐行程 ====== -->
+<section class="section">
+  <h2 class="section-title">🗺️ 3天2晚推荐行程搭配</h2>
+  <p class="section-desc">根据区域特点，推荐以下组合方案</p>
+
+  <div class="area-grid" style="margin-top: 0;">
+    <div class="area-card card-ancient">
+      <div class="area-name" style="font-size:1.05rem;">方案A · 古城深度游</div>
+      <div style="font-size:0.9rem; color: var(--text-secondary); margin-bottom: 12px;">💰 人均预算 ¥1,100-1,500（3人）</div>
+      <div class="area-pros"><strong>🏡 推荐民宿：</strong>驷芳舘庭院民宿 / 云兮·里苍山院落</div>
+      <ul style="font-size:0.88rem; padding-left:18px; margin-top:8px; color:var(--text-secondary);">
+        <li>Day1：古城漫步（洋人街→人民路→五华楼）→ 夜泡古城小酒馆</li>
+        <li>Day2：苍山洗马潭索道 → 崇圣寺三塔 → 三月街赶集</li>
+        <li>Day3：天龙八部影视城 → 寂照庵吃斋</li>
+      </ul>
+    </div>
+
+    <div class="area-card card-erhai">
+      <div class="area-name" style="font-size:1.05rem;">方案B · 海西骑行游</div>
+      <div style="font-size:0.9rem; color: var(--text-secondary); margin-bottom: 12px;">💰 人均预算 ¥1,100-1,800（3人）</div>
+      <div class="area-pros"><strong>🏡 推荐民宿：</strong>微澜·villa花园 / 七沐夕海景花园客栈</div>
+      <ul style="font-size:0.88rem; padding-left:18px; margin-top:8px; color:var(--text-secondary);">
+        <li>Day1：入住→ 才村/龙龛码头看日落 → 生态廊道骑行</li>
+        <li>Day2：磻溪S弯打卡 → 喜洲古镇（稻田+转角楼）→ 周城扎染</li>
+        <li>Day3：早起看洱海日出 → 古城闲逛 → 返程</li>
+      </ul>
+    </div>
+
+    <div class="area-card card-shuanglang">
+      <div class="area-name" style="font-size:1.05rem;">方案C · 双廊品质游</div>
+      <div style="font-size:0.9rem; color: var(--text-secondary); margin-bottom: 12px;">💰 人均预算 ¥1,800-3,500（3人）</div>
+      <div class="area-pros"><strong>🏡 推荐民宿：</strong>双廊驿旅阳光海景民宿</div>
+      <ul style="font-size:0.88rem; padding-left:18px; margin-top:8px; color:var(--text-secondary);">
+        <li>Day1：双廊古镇漫步 → 玉几岛 → 南诏风情岛</li>
+        <li>Day2：海东自驾（挖色→小普陀→文笔村）→ 日落观景</li>
+        <li>Day3：理想邦（圣托里尼风拍照）→ 返程</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ====== Footer ====== -->
+<footer class="footer">
+  <p>📊 数据来源：携程、途家、住哪去等平台 2025-2026 年真实住客评价综合整理</p>
+  <p>⚠️ 价格为参考均价（淡季），实际以预订平台为准 · 建议预订前确认3人入住政策</p>
+  <p style="margin-top:6px;">🏡 标有「庭院」图标的民宿均含独院或共享花园庭院</p>
+</footer>
+
+<script>
+  // Filter functionality
+  function filterZone(zone, btn) {
+    // Update button states
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // Filter table rows
+    const rows = document.querySelectorAll('#homestay-table tr');
+    rows.forEach(row => {
+      if (zone === 'all' || row.dataset.zone === zone) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
